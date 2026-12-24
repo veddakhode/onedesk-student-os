@@ -37,6 +37,7 @@ import {
   SearchField,
 } from './components/ui/MotionPrimitives';
 import type { AppearanceId, ArchMapState, ThemeMode, ViewId } from './types';
+import { SystemTour, TOUR_STOPS } from './components/SystemTour';
 import { TodayView } from './views/TodayView';
 import { ClassesView } from './views/ClassesView';
 import { StudyView } from './views/StudyView';
@@ -119,6 +120,8 @@ export default function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
   const [cmdIndex, setCmdIndex] = useState(0);
+  const [tourMode, setTourMode] = useState<'off' | 'guided' | 'overview'>('off');
+  const [tourStep, setTourStep] = useState(0);
   const [archState, setArchState] = useState<ArchMapState>({
     selectedId: 'gw-vault',
     phaseFilter: 'all',
@@ -146,6 +149,20 @@ export default function App() {
     setToast(msg);
     window.setTimeout(() => setToast((c) => (c === msg ? null : c)), 2600);
   }, []);
+
+  const startTour = useCallback(
+    (targetMode: 'guided' | 'overview' = 'guided') => {
+      setCmdOpen(false);
+      if (targetMode === 'guided') {
+        setTourStep(0);
+        setTourMode('guided');
+        setView(TOUR_STOPS[0].primaryRoute);
+      } else {
+        setTourMode('overview');
+      }
+    },
+    []
+  );
 
   const loadHome = useCallback(async () => {
     try {
@@ -346,8 +363,22 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right Utilities: Blueprint Toggle, Search, Live Status, Appearance */}
+          {/* Right Utilities: Tour, Blueprint Toggle, Search, Live Status, Appearance */}
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => (tourMode === 'off' ? startTour('guided') : setTourMode('off'))}
+              aria-pressed={tourMode !== 'off'}
+              aria-label="Start Full System Tour"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[12px] font-semibold cursor-pointer transition-colors ${
+                tourMode !== 'off'
+                  ? 'bg-[var(--accent-soft)] border-[var(--accent-action)] text-[var(--accent-cyan)]'
+                  : 'bg-[var(--bg-sunken)] border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:border-[var(--accent-action)] hover:text-[var(--ink-primary)]'
+              }`}
+            >
+              <Compass className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{tourMode !== 'off' ? 'Tour On' : 'Tour'}</span>
+            </button>
             <button
               type="button"
               onClick={() => navigateTo(activeMode === 'builder' ? 'today' : 'picture')}
@@ -437,7 +468,16 @@ export default function App() {
               <CraftSkeleton rows={4} />
             ) : (
               <>
-                {view === 'today' && homeData && <TodayView data={homeData} onRefresh={loadHome} onNavigate={navigateTo} onNotify={notify} />}
+                {view === 'today' && homeData && (
+                  <TodayView
+                    data={homeData}
+                    onRefresh={loadHome}
+                    onNavigate={navigateTo}
+                    onNotify={notify}
+                    onStartTour={() => startTour('guided')}
+                    onOpenOverview={() => startTour('overview')}
+                  />
+                )}
                 {view === 'classes' && <ClassesView onNotify={notify} />}
                 {view === 'study' && <StudyView onNotify={notify} />}
                 {view === 'doubts' && <DoubtsView onNotify={notify} />}
@@ -549,6 +589,32 @@ export default function App() {
         }
       >
         <div role="listbox" aria-label="OneDesk screens" className="space-y-1">
+          {(!cmdQuery.trim() || 'full system tour overview guide sections features'.includes(cmdQuery.trim().toLowerCase()) || 'tour overview guide'.split(' ').some((w) => w.includes(cmdQuery.trim().toLowerCase()))) && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pb-2 mb-2 border-b border-[var(--border-hairline)]">
+              <button
+                type="button"
+                onClick={() => startTour('guided')}
+                className="card-btn px-3 py-2 rounded-xl bg-[var(--accent-soft)] hover:bg-[var(--accent-action)] hover:text-white flex items-center gap-2.5 text-left text-[12.5px] font-semibold text-[var(--accent-cyan)] cursor-pointer transition-colors"
+              >
+                <Compass className="w-4 h-4 shrink-0" />
+                <div>
+                  <div>Start Interactive Tour</div>
+                  <div className="text-[11px] opacity-80 font-normal">7-step guided walkthrough</div>
+                </div>
+              </button>
+              <button
+                type="button"
+                onClick={() => startTour('overview')}
+                className="card-btn px-3 py-2 rounded-xl bg-[var(--bg-sunken)] hover:bg-[var(--accent-soft)] flex items-center gap-2.5 text-left text-[12.5px] font-semibold text-[var(--ink-primary)] cursor-pointer transition-colors"
+              >
+                <Layers className="w-4 h-4 text-[var(--accent-cyan)] shrink-0" />
+                <div>
+                  <div>All 19 Features Overview</div>
+                  <div className="text-[11px] text-[var(--ink-muted)] font-normal">Bird&apos;s-eye section map</div>
+                </div>
+              </button>
+            </div>
+          )}
           {filteredCmd.length === 0 ? (
             <div className="py-10 text-center text-[13px] text-[var(--ink-muted)]">
               No matching screen for &ldquo;{cmdQuery}&rdquo;. Try colleges, doubts, wallet, or map.
@@ -585,6 +651,15 @@ export default function App() {
           )}
         </div>
       </PlanesModal>
+
+      <SystemTour
+        mode={tourMode}
+        stepIndex={tourStep}
+        activeView={view}
+        onChangeMode={setTourMode}
+        onChangeStep={setTourStep}
+        onJump={navigateTo}
+      />
     </div>
   );
 }

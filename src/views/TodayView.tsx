@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Circle,
   Clock,
+  Compass,
   Film,
   GraduationCap,
   HelpCircle,
@@ -94,11 +95,15 @@ export function TodayView({
   onRefresh,
   onNavigate,
   onNotify,
+  onStartTour,
+  onOpenOverview,
 }: {
   data: HomeData;
   onRefresh: () => void;
   onNavigate: (view: ViewId) => void;
   onNotify: (msg: string) => void;
+  onStartTour?: () => void;
+  onOpenOverview?: () => void;
 }) {
   const [quickTask, setQuickTask] = useState('');
   const [saving, setSaving] = useState(false);
@@ -166,7 +171,32 @@ export function TodayView({
               {profile.school} · {profile.major} · Target: <span className="text-highlight font-medium text-[var(--ink-primary)]">{profile.target_role}</span>
             </p>
           </div>
-          <PixelStreakBadge streakDays={profile.streak_days} xp={profile.xp_points} />
+          <div className="flex flex-col items-start sm:items-end gap-2">
+            <PixelStreakBadge streakDays={profile.streak_days} xp={profile.xp_points} />
+            {(onStartTour || onOpenOverview) && (
+              <div className="flex items-center gap-2">
+                {onStartTour && (
+                  <button
+                    type="button"
+                    onClick={onStartTour}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--accent-soft)] text-[var(--accent-cyan)] hover:bg-[var(--accent-action)] hover:text-white text-[11.5px] font-semibold cursor-pointer transition-colors"
+                  >
+                    <Compass className="w-3.5 h-3.5" />
+                    <span>Full System Tour</span>
+                  </button>
+                )}
+                {onOpenOverview && (
+                  <button
+                    type="button"
+                    onClick={onOpenOverview}
+                    className="px-2.5 py-1 rounded-lg bg-[var(--bg-sunken)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] text-[11.5px] font-semibold cursor-pointer transition-colors"
+                  >
+                    All Features
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Unmistakable Primary Next Step */}
