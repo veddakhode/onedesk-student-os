@@ -1,0 +1,16 @@
+{
+  "name": "OneDesk — Student OS & Campus Platform",
+  "short_name": "OneDesk",
+  "description": "All-in-one Student OS from entrance prep and zero-spam college & hostel discovery to study notes, oral checks, and career proof.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060913",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
