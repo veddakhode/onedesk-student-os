@@ -22,6 +22,11 @@ Every appearance supports both **Dark** and **Light** mode with consistent hue r
 - **Dark:** Deep Navy `#080c17` · Sunken `#0f1526` · Surface `#121c33` · Accent Sapphire `#3b82f6` · Highlight Sky `#0ea5e9` · Win `#10b981`
 - **Light:** Crisp Sky `#f2f5fb` · Sunken `#e7edf8` · Surface `#ffffff` · Ink `#0f172a` · Accent Sapphire `#2563eb` · Sky `#0284c7`
 
+### D. Playful UI (`playful` — Vibrant Expressive Palette)
+- **Core Brand Variables:** `--playful-blue: #0096FF` · `--playful-pink: #FF69B4` · `--playful-lime: #CCFF00` · `--playful-burgundy: #800020` · `--playful-orange: #FF5733`
+- **Dark:** Plum Burgundy Canvas `#120914` · Sunken `#190c1f` · Surface `#221128` · Ink `#fff8fc` · Action `#0096FF` · Highlight `#FF69B4` · Win `#CCFF00` · Warn `#FF5733`
+- **Light:** Blossom Paper `#fff7fb` · Sunken `#fcecf4` · Surface `#ffffff` · Ink `#2b0714` · Highlight `#800020` · Lime Win Chip (`rgba(204, 255, 0, 0.36)` with `#4b6b00` ink) · Orange Warn (`#c83717`)
+
 Semantic tokens shared across all themes: `--tone-win`, `--tone-warn`, `--tone-risk` appear **only** on real status, deadlines, mastery, and verified proof badges—never decorative chrome.
 
 ## 3. Typography & Hierarchy

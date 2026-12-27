@@ -345,7 +345,7 @@ export function SystemTour({
                 <button
                   type="button"
                   onClick={() => onChangeMode('off')}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--tone-win)] text-white text-[12px] font-semibold cursor-pointer hover:opacity-95 transition-opacity"
+                  className="ease-gradient inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-white text-[12px] font-semibold cursor-pointer hover:opacity-95 transition-opacity"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Finish Tour</span>

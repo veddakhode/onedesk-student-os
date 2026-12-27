@@ -1,5 +1,5 @@
 export type ThemeMode = 'dark' | 'light';
-export type AppearanceId = 'carbon' | 'obsidian' | 'sapphire';
+export type AppearanceId = 'carbon' | 'obsidian' | 'sapphire' | 'playful';
 
 export type ViewId =
   | 'today'

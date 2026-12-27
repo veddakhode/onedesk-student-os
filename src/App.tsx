@@ -113,7 +113,7 @@ export default function App() {
   });
   const [appearance, setAppearance] = useState<AppearanceId>(() => {
     const saved = window.localStorage.getItem('onedesk-appearance');
-    return saved === 'obsidian' || saved === 'sapphire' ? saved : 'carbon';
+    return saved === 'obsidian' || saved === 'sapphire' || saved === 'playful' ? saved : 'carbon';
   });
   const [homeData, setHomeData] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
@@ -180,8 +180,22 @@ export default function App() {
     window.localStorage.setItem('onedesk-appearance', appearance);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      const darkHex = appearance === 'obsidian' ? '#0c0d10' : appearance === 'sapphire' ? '#080c17' : '#0d1017';
-      const lightHex = appearance === 'obsidian' ? '#faf9f5' : appearance === 'sapphire' ? '#f2f5fb' : '#f6f7f9';
+      const darkHex =
+        appearance === 'obsidian'
+          ? '#0c0d10'
+          : appearance === 'sapphire'
+          ? '#080c17'
+          : appearance === 'playful'
+          ? '#120914'
+          : '#0d1017';
+      const lightHex =
+        appearance === 'obsidian'
+          ? '#faf9f5'
+          : appearance === 'sapphire'
+          ? '#f2f5fb'
+          : appearance === 'playful'
+          ? '#fff7fb'
+          : '#f6f7f9';
       meta.setAttribute('content', theme === 'dark' ? darkHex : lightHex);
     }
   }, [theme, appearance]);

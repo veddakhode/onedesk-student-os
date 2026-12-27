@@ -671,7 +671,7 @@ const APPEARANCE_PRESETS: {
   id: AppearanceId;
   name: string;
   note: string;
-  swatches: [string, string, string];
+  swatches: string[];
 }[] = [
   {
     id: 'carbon',
@@ -691,9 +691,15 @@ const APPEARANCE_PRESETS: {
     note: 'Crisp ocean frost & sky accents',
     swatches: ['#080c17', '#3b82f6', '#0ea5e9'],
   },
+  {
+    id: 'playful',
+    name: 'Playful UI',
+    note: 'Electric blue, pink, lime, burgundy & orange',
+    swatches: ['#0096FF', '#FF69B4', '#CCFF00', '#800020', '#FF5733'],
+  },
 ];
 
-/** 15 · Bounded Appearance Switcher (3 Palettes × Dark / Light) */
+/** 15 · Bounded Appearance Switcher (4 Palettes × Dark / Light) */
 export function AppearanceMenu({
   theme,
   appearance,
@@ -759,7 +765,7 @@ export function AppearanceMenu({
             role="dialog"
             aria-label="Choose appearance and mode"
             style={{ background: 'var(--bg-elevated)' }}
-            className="liquid-glass absolute right-0 top-full mt-2 z-50 w-[min(92vw,300px)] max-h-[75dvh] overflow-y-auto scroll-region rounded-2xl p-3.5 space-y-3"
+            className="liquid-glass absolute right-0 top-full mt-2 z-50 w-[min(92vw,328px)] max-h-[75dvh] overflow-y-auto scroll-region rounded-2xl p-3.5 space-y-3"
           >
             <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-hairline)]">
               <span className="text-[12.5px] font-bold text-[var(--ink-primary)]">Appearance</span>
